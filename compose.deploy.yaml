@@ -32,6 +32,11 @@ services:
       READER_ENABLED: ${READER_ENABLED:-false}
       JINA_API_KEY: ${JINA_API_KEY}
 
+      READCAST_FIGURES_ENABLED: ${READCAST_FIGURES_ENABLED:-true}
+      READCAST_VISION_MODEL: ${READCAST_VISION_MODEL:-}
+      FIGURE_VISION_TIMEOUT: ${FIGURE_VISION_TIMEOUT:-60s}
+      FIGURE_VISION_MAX_TOKENS: ${FIGURE_VISION_MAX_TOKENS:-4096}
+
       # Builder-only figure traces. Set the directory to /data/figure-debug on the dev deployment
       # and enable the viewer there; a token turns on browser Basic authentication.
       READCAST_FIGURE_DEBUG_DIR: ${READCAST_FIGURE_DEBUG_DIR:-}
