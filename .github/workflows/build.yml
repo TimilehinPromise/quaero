@@ -73,6 +73,6 @@ jobs:
           : "${COOLIFY_URL:?secret is not set - the image was pushed but nothing was deployed}"
           : "${COOLIFY_TOKEN:?secret is not set - the image was pushed but nothing was deployed}"
           : "${COOLIFY_UUID:?secret is not set - the image was pushed but nothing was deployed}"
-          curl --fail --silent --show-error \
+          curl --fail-with-body --silent --show-error --request POST \
             -H "Authorization: Bearer $COOLIFY_TOKEN" \
             "$COOLIFY_URL/api/v1/deploy?uuid=$COOLIFY_UUID&force=false"
