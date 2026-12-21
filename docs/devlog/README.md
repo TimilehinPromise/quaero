@@ -90,3 +90,4 @@ Never edit an accepted entry's decision. Write a new entry, and change the old o
 | [0031](0031-2026-11-02-degrade-to-reader-below-floor.md) | 2026-11-02 | A readable-looking page that extracts below its floor degrades to the hosted reader | accepted |
 | [0032](0032-2026-11-02-demo-gifs-left-unread.md) | 2026-11-02 | Animated demo GIFs are left unread | accepted |
 | [0033](0033-2026-11-02-figure-debug-workbench.md) | 2026-11-02 | Figure evaluation lives in a backend-hosted workbench | accepted |
+| [0034](0034-2026-12-21-linked-images-judged-by-description.md) | 2026-12-21 | A link away from a figure disqualifies it only when nothing describes it | accepted |
