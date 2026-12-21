@@ -160,6 +160,9 @@ public class FigureDebugService {
             Files.createDirectories(path.getParent());
             Files.writeString(path, json.writerWithDefaultPrettyPrinter().writeValueAsString(updated),
                     StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+            if (previous == null) {
+                log.info("Figure debug run recorded at {}, listed under /debug/figures", path.getParent());
+            }
         } catch (Exception e) {
             // Local diagnostics must never change extraction, summarisation, or audio outcomes.
             log.warn("Could not write figure debug manifest for {}", bookmarkId, e);

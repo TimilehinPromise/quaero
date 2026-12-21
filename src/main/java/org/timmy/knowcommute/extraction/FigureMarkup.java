@@ -76,14 +76,9 @@ final class FigureMarkup {
             String markup = usableMarkup(caption, alt, articleTitle, imageUrl);
             String before = adjacentParagraph(item, content, true);
             String after = adjacentParagraph(item, content, false);
-            // A link that points at an image file is a link TO the figure, not away from it:
-            // editorial CMSs wrap a small in-body thumbnail in <a href="full-size.png">.
-            // Follow it; the thumbnail's declared dimensions no longer describe what we fetch,
-            // so only the href itself (validated above) gates acceptance. Lightbox links to
-            // article pages stay rejected as linked.
             String rejection = linkedTarget != null
                     ? null
-                    : rejectionReason(image, imageUrl, linked, properties.minDimension());
+                    : rejectionReason(image, imageUrl, linked && markup == null, properties.minDimension());
             ExtractedFigureDecision.Score score = properties.enabled() && rejection == null
                     ? score(!"img".equals(item.tagName()), caption, alt, before, after, imageUrl,
                             articleTitle, imagesSeen)
@@ -136,7 +131,7 @@ final class FigureMarkup {
             String markup = usableMarkup(null, alt, articleTitle, imageUrl);
             String before = markdownParagraph(markdown, matcher.start(), true);
             String after = markdownParagraph(markdown, matcher.end(), false);
-            String rejection = rejectionReason(imageUrl, linked);
+            String rejection = rejectionReason(imageUrl, linked && markup == null);
             ExtractedFigureDecision.Score score = properties.enabled() && rejection == null
                     ? score(false, null, alt, before, after, imageUrl, articleTitle, imagesSeen)
                     : ExtractedFigureDecision.Score.zero();
