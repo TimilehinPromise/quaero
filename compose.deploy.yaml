@@ -32,8 +32,6 @@ services:
       READER_ENABLED: ${READER_ENABLED:-false}
       JINA_API_KEY: ${JINA_API_KEY}
 
-      # Vision extraction of article figures. Off turns the whole figure route off; the model
-      # must be one the SUMMARY_BASE_URL provider serves with image input.
       READCAST_FIGURES_ENABLED: ${READCAST_FIGURES_ENABLED:-true}
       READCAST_VISION_MODEL: ${READCAST_VISION_MODEL:-}
       FIGURE_VISION_TIMEOUT: ${FIGURE_VISION_TIMEOUT:-60s}
